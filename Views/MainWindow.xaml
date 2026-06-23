@@ -1,0 +1,120 @@
+<Window
+    x:Class="TypeHeat.Views.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:TypeHeat.Views"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d"
+    Title="TypeHeat">
+
+    <Grid Background="#1E1E2E">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- 顶部导航栏 -->
+        <Grid Grid.Row="0" Padding="16,12">
+            <StackPanel Orientation="Horizontal" Spacing="12">
+                <TextBlock Text="🔥" FontSize="24" VerticalAlignment="Center"/>
+                <TextBlock x:Uid="AppTitle" Text="TypeHeat" FontSize="22" FontWeight="Bold"
+                           Foreground="#E0E0F0" VerticalAlignment="Center"/>
+                <TextBlock x:Uid="AppSubtitle" Text="键盘热力图" FontSize="13" Foreground="#8888AA"
+                           VerticalAlignment="Center"/>
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8">
+                <Button x:Name="PauseBtn" Click="PauseBtn_Click"
+                        Background="Transparent" Foreground="#8888AA"
+                        BorderBrush="#444466" BorderThickness="1"
+                        Padding="12,6" MinWidth="80"/>
+                <Button x:Name="NavMainBtn" Click="NavMainBtn_Click"
+                        x:Uid="NavMain" Content="热力图"
+                        Background="Transparent" Foreground="#CCCCEE"
+                        BorderBrush="#444466" BorderThickness="1"
+                        Padding="12,6"/>
+                <Button x:Name="NavSettingsBtn" Click="NavSettingsBtn_Click"
+                        x:Uid="NavSettings" Content="设置"
+                        Background="Transparent" Foreground="#CCCCEE"
+                        BorderBrush="#444466" BorderThickness="1"
+                        Padding="12,6"/>
+            </StackPanel>
+        </Grid>
+
+        <!-- 统计卡片 -->
+        <StackPanel Grid.Row="1" Orientation="Horizontal" Padding="16,0,16,12" Spacing="8">
+            <Border Background="#2D2D3F" CornerRadius="8" Padding="16,10" MinWidth="100">
+                <StackPanel>
+                    <TextBlock x:Uid="StatTotalAll" Text="总按键" Foreground="#8888AA" FontSize="11"/>
+                    <TextBlock x:Name="TotalAllTimeText" Text="0" Foreground="#E0E0F0"
+                               FontSize="20" FontWeight="Bold"/>
+                </StackPanel>
+            </Border>
+            <Border Background="#2D2D3F" CornerRadius="8" Padding="16,10" MinWidth="100">
+                <StackPanel>
+                    <TextBlock x:Uid="StatToday" Text="今日" Foreground="#8888AA" FontSize="11"/>
+                    <TextBlock x:Name="TotalTodayText" Text="0" Foreground="#E0E0F0"
+                               FontSize="20" FontWeight="Bold"/>
+                </StackPanel>
+            </Border>
+            <Border Background="#2D2D3F" CornerRadius="8" Padding="16,10" MinWidth="100">
+                <StackPanel>
+                    <TextBlock x:Uid="StatTopKey" Text="最常用" Foreground="#8888AA" FontSize="11"/>
+                    <TextBlock x:Name="TopKeyText" Text="-" Foreground="#E0E0F0"
+                               FontSize="20" FontWeight="Bold"/>
+                </StackPanel>
+            </Border>
+            <Border Background="#2D2D3F" CornerRadius="8" Padding="16,10" MinWidth="100">
+                <StackPanel>
+                    <TextBlock x:Uid="StatRunningTime" Text="运行时长" Foreground="#8888AA" FontSize="11"/>
+                    <TextBlock x:Name="RunningTimeText" Text="0m" Foreground="#E0E0F0"
+                               FontSize="20" FontWeight="Bold"/>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+
+        <!-- 内容区域：热力图页 / 设置页 -->
+        <Grid Grid.Row="2" Padding="16,0">
+            <!-- 热力图页 -->
+            <ScrollViewer x:Name="HeatmapPage" HorizontalScrollMode="Auto" HorizontalScrollBarVisibility="Auto"
+                          VerticalScrollMode="Disabled" VerticalScrollBarVisibility="Hidden">
+                <StackPanel>
+                    <Border Background="#252535" CornerRadius="8" Padding="12" HorizontalAlignment="Center">
+                        <Canvas x:Name="HeatmapCanvas" Width="780" Height="340"/>
+                    </Border>
+                    <StackPanel Orientation="Horizontal" Spacing="12" Margin="0,8,0,0" HorizontalAlignment="Center">
+                        <TextBlock x:Uid="ScaleLabel" Text="映射:" Foreground="#8888AA" VerticalAlignment="Center"/>
+                        <ComboBox x:Name="ScaleCombo" SelectedIndex="0" SelectionChanged="ScaleCombo_SelectionChanged"
+                                  Background="#2D2D3F" Foreground="#E0E0F0" BorderBrush="#444466" BorderThickness="1">
+                            <ComboBoxItem x:Uid="ScaleLog" Content="对数"/>
+                            <ComboBoxItem x:Uid="ScaleLinear" Content="线性"/>
+                        </ComboBox>
+                        <Button x:Uid="RefreshBtn" Content="🔄 刷新" Click="RefreshBtn_Click"
+                                Background="Transparent" Foreground="#8888AA"
+                                BorderBrush="#444466" BorderThickness="1" Padding="12,4"/>
+                    </StackPanel>
+                </StackPanel>
+            </ScrollViewer>
+
+            <!-- 设置页 -->
+            <local:SettingsView x:Name="SettingsPanel" Visibility="Collapsed"/>
+        </Grid>
+
+        <!-- 每小时分布 -->
+        <Border Grid.Row="3" Background="#252535" CornerRadius="8" Padding="12" Margin="16,4,16,12">
+            <StackPanel>
+                <TextBlock x:Uid="HourlyDistribution" Text="今日每小时分布" Foreground="#8888AA" FontSize="12" Margin="0,0,0,8"/>
+                <Canvas x:Name="HourlyCanvas" Width="900" Height="60" HorizontalAlignment="Stretch"/>
+            </StackPanel>
+        </Border>
+
+        <!-- 底部状态栏 -->
+        <Border Grid.Row="4" Background="#181828" Padding="16,10" MinHeight="36">
+            <TextBlock x:Name="StatusText" Text="● 记录中" Foreground="#66DD88" FontSize="13" VerticalAlignment="Center"/>
+        </Border>
+    </Grid>
+</Window>

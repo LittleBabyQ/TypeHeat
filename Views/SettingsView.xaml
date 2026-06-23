@@ -1,0 +1,108 @@
+<Page
+    x:Class="TypeHeat.Views.SettingsView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Background="#1E1E2E">
+
+    <ScrollViewer Padding="32,24">
+        <StackPanel MaxWidth="640" Spacing="20">
+
+            <!-- 页面标题 -->
+            <TextBlock x:Uid="SettingsTitle" Text="设置" FontSize="28" FontWeight="Bold"
+                       Foreground="#E0E0F0" Margin="0,0,0,8"/>
+
+            <!-- 键盘布局 -->
+            <StackPanel Spacing="8">
+                <TextBlock x:Uid="SettingsLayout" Text="键盘布局" FontSize="16" Foreground="#AAAACC"/>
+                <ComboBox x:Name="LayoutCombo" HorizontalAlignment="Stretch"
+                          Background="#2D2D3F" Foreground="#E0E0F0"
+                          BorderBrush="#444466" BorderThickness="1"
+                          SelectionChanged="LayoutCombo_SelectionChanged"/>
+            </StackPanel>
+
+            <!-- 颜色映射 -->
+            <StackPanel Spacing="8">
+                <TextBlock x:Uid="SettingsColorScale" Text="颜色映射" FontSize="16" Foreground="#AAAACC"/>
+                <RadioButtons x:Name="ScaleRadio" SelectionChanged="ScaleRadio_SelectionChanged">
+                    <RadioButton x:Uid="SettingsLogScale" Content="对数映射 (推荐)"/>
+                    <RadioButton x:Uid="SettingsLinearScale" Content="线性映射"/>
+                </RadioButtons>
+            </StackPanel>
+
+            <!-- 语言 -->
+            <StackPanel Spacing="8">
+                <TextBlock x:Uid="SettingsLanguage" Text="显示语言" FontSize="16" Foreground="#AAAACC"/>
+                <ComboBox x:Name="LanguageCombo" HorizontalAlignment="Stretch"
+                          Background="#2D2D3F" Foreground="#E0E0F0"
+                          BorderBrush="#444466" BorderThickness="1"
+                          SelectionChanged="LanguageCombo_SelectionChanged"/>
+                <TextBlock x:Uid="SettingsLanguageNote"
+                           Text="切换语言后，重新打开应用即可完整生效。"
+                           FontSize="12" Foreground="#8888AA"/>
+            </StackPanel>
+
+            <!-- 自动保存 -->
+            <StackPanel Spacing="8">
+                <TextBlock x:Uid="SettingsAutoSave" Text="自动保存间隔" FontSize="16" Foreground="#AAAACC"/>
+                <ComboBox x:Name="AutoSaveCombo" HorizontalAlignment="Stretch"
+                          Background="#2D2D3F" Foreground="#E0E0F0"
+                          BorderBrush="#444466" BorderThickness="1"
+                          SelectionChanged="AutoSaveCombo_SelectionChanged"/>
+            </StackPanel>
+
+            <!-- 关闭窗口行为 -->
+            <StackPanel Spacing="8">
+                <TextBlock x:Uid="SettingsCloseBehavior" Text="关闭窗口时" FontSize="16" Foreground="#AAAACC"/>
+                <ComboBox x:Name="CloseBehaviorCombo" HorizontalAlignment="Stretch"
+                          Background="#2D2D3F" Foreground="#E0E0F0"
+                          BorderBrush="#444466" BorderThickness="1"
+                          SelectionChanged="CloseBehaviorCombo_SelectionChanged"/>
+                <TextBlock x:Uid="SettingsCloseBehaviorNote"
+                           Text="选择“最小化到后台继续记录”后，关闭窗口不会退出应用。"
+                           FontSize="12" Foreground="#8888AA"/>
+            </StackPanel>
+
+            <!-- 开机自启 -->
+            <StackPanel Spacing="8">
+                <TextBlock x:Uid="SettingsStartup" Text="开机自启" FontSize="16" Foreground="#AAAACC"/>
+                <ToggleSwitch x:Name="StartupToggle"
+                              Toggled="StartupToggle_Toggled"
+                              OnContent="" OffContent=""
+                              Foreground="#E0E0F0"/>
+                <TextBlock x:Name="StartupStatus" Text="" FontSize="12" Foreground="#8888AA"/>
+            </StackPanel>
+
+            <!-- 数据管理 -->
+            <StackPanel Spacing="8">
+                <TextBlock x:Uid="SettingsDataManagement" Text="数据管理" FontSize="16" Foreground="#AAAACC"/>
+                <StackPanel Orientation="Horizontal" Spacing="12">
+                    <Button x:Uid="SettingsExportPng" Content="导出热力图 PNG"
+                            Click="ExportPng_Click"
+                            Background="#2D2D3F" Foreground="#E0E0F0"
+                            BorderBrush="#444466" BorderThickness="1"
+                            Padding="16,8"/>
+                    <Button x:Uid="SettingsExportCsv" Content="导出统计 CSV"
+                            Click="ExportCsv_Click"
+                            Background="#2D2D3F" Foreground="#E0E0F0"
+                            BorderBrush="#444466" BorderThickness="1"
+                            Padding="16,8"/>
+                    <Button x:Uid="SettingsReset" Content="重置所有数据"
+                            Click="Reset_Click"
+                            Background="#3D2D2D" Foreground="#FF8888"
+                            BorderBrush="#664444" BorderThickness="1"
+                            Padding="16,8"/>
+                </StackPanel>
+            </StackPanel>
+
+            <!-- 关于 -->
+            <StackPanel Spacing="4" Margin="0,16,0,0">
+                <TextBlock x:Uid="SettingsAbout" Text="关于" FontSize="16" Foreground="#AAAACC"/>
+                <TextBlock Text="TypeHeat v1.0.0" FontSize="13" Foreground="#8888AA"/>
+                <TextBlock x:Uid="SettingsPrivacyNote"
+                           Text="隐私说明：本应用只记录按键次数，不记录按键顺序、时间戳或任何可推断输入内容的信息。所有数据纯本地存储，无网络请求。"
+                           FontSize="12" Foreground="#8888AA" TextWrapping="Wrap" MaxWidth="580"/>
+            </StackPanel>
+
+        </StackPanel>
+    </ScrollViewer>
+</Page>

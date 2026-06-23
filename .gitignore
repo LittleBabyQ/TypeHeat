@@ -1,0 +1,31 @@
+# Visual Studio / .NET
+.vs/
+bin/
+obj/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Build / test output
+TestResults/
+*.log
+
+# MSIX / App package output
+AppPackages/
+*.msix
+*.appx
+*.msixbundle
+*.appxbundle
+*.msixupload
+*.appxsym
+
+# Certificates - NEVER upload private keys
+*.pfx
+*.cer
+
+# Temporary files
+*.tmp
+*.bak
+Thumbs.db
+Desktop.ini

@@ -1,0 +1,65 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace"/>
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1"/>
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2"/>
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required"/>
+              <xsd:attribute name="type" type="xsd:string"/>
+              <xsd:attribute name="mimetype" type="xsd:string"/>
+              <xsd:attribute ref="xml:space"/>
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+
+  <!-- App -->
+  <data name="AppTitle.Text" xml:space="preserve"><value>TypeHeat</value></data>
+  <data name="AppSubtitle.Text" xml:space="preserve"><value>Keyboard Heatmap</value></data>
+
+  <!-- Navigation -->
+  <data name="NavMain.Content" xml:space="preserve"><value>Heatmap</value></data>
+  <data name="NavSettings.Content" xml:space="preserve"><value>Settings</value></data>
+
+  <!-- Stats -->
+  <data name="StatTotalAll.Text" xml:space="preserve"><value>Total</value></data>
+  <data name="StatToday.Text" xml:space="preserve"><value>Today</value></data>
+  <data name="StatTopKey.Text" xml:space="preserve"><value>Top Key</value></data>
+  <data name="StatRunningTime.Text" xml:space="preserve"><value>Uptime</value></data>
+
+  <!-- Heatmap controls -->
+  <data name="ScaleLabel.Text" xml:space="preserve"><value>Scale:</value></data>
+  <data name="ScaleLog.Content" xml:space="preserve"><value>Logarithmic</value></data>
+  <data name="ScaleLinear.Content" xml:space="preserve"><value>Linear</value></data>
+  <data name="RefreshBtn.Content" xml:space="preserve"><value>🔄 Refresh</value></data>
+  <data name="HourlyDistribution.Text" xml:space="preserve"><value>Hourly distribution (today)</value></data>
+
+  <!-- Settings page -->
+  <data name="SettingsTitle.Text" xml:space="preserve"><value>Settings</value></data>
+  <data name="SettingsLayout.Text" xml:space="preserve"><value>Keyboard Layout</value></data>
+  <data name="SettingsColorScale.Text" xml:space="preserve"><value>Color Scale</value></data>
+  <data name="SettingsLogScale.Content" xml:space="preserve"><value>Logarithmic (recommended)</value></data>
+  <data name="SettingsLinearScale.Content" xml:space="preserve"><value>Linear</value></data>
+  <data name="SettingsLanguage.Text" xml:space="preserve"><value>Display language</value></data>
+  <data name="SettingsLanguageNote.Text" xml:space="preserve"><value>Restart the app for the language change to fully apply.</value></data>
+  <data name="SettingsAutoSave.Text" xml:space="preserve"><value>Auto-save interval</value></data>
+  <data name="SettingsCloseBehavior.Text" xml:space="preserve"><value>When closing the window</value></data>
+  <data name="SettingsCloseBehaviorNote.Text" xml:space="preserve"><value>Choose minimize to background to keep recording after closing the window.</value></data>
+  <data name="SettingsStartup.Text" xml:space="preserve"><value>Start with Windows</value></data>
+  <data name="SettingsDataManagement.Text" xml:space="preserve"><value>Data Management</value></data>
+  <data name="SettingsExportPng.Content" xml:space="preserve"><value>Export PNG</value></data>
+  <data name="SettingsExportCsv.Content" xml:space="preserve"><value>Export CSV</value></data>
+  <data name="SettingsReset.Content" xml:space="preserve"><value>Reset all data</value></data>
+  <data name="SettingsAbout.Text" xml:space="preserve"><value>About</value></data>
+  <data name="SettingsPrivacyNote.Text" xml:space="preserve"><value>Privacy: This app only records key press counts, never key order, timestamps, or any content that could infer input. All data is stored locally. No network requests.</value></data>
+</root>
+

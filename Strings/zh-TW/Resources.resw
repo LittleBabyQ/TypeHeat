@@ -1,0 +1,65 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace"/>
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1"/>
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2"/>
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required"/>
+              <xsd:attribute name="type" type="xsd:string"/>
+              <xsd:attribute name="mimetype" type="xsd:string"/>
+              <xsd:attribute ref="xml:space"/>
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+
+  <!-- App -->
+  <data name="AppTitle.Text" xml:space="preserve"><value>TypeHeat</value></data>
+  <data name="AppSubtitle.Text" xml:space="preserve"><value>鍵盤熱力圖</value></data>
+
+  <!-- Navigation -->
+  <data name="NavMain.Content" xml:space="preserve"><value>熱力圖</value></data>
+  <data name="NavSettings.Content" xml:space="preserve"><value>設定</value></data>
+
+  <!-- Stats -->
+  <data name="StatTotalAll.Text" xml:space="preserve"><value>總按鍵</value></data>
+  <data name="StatToday.Text" xml:space="preserve"><value>今日</value></data>
+  <data name="StatTopKey.Text" xml:space="preserve"><value>最常用</value></data>
+  <data name="StatRunningTime.Text" xml:space="preserve"><value>運行時長</value></data>
+
+  <!-- Heatmap controls -->
+  <data name="ScaleLabel.Text" xml:space="preserve"><value>映射：</value></data>
+  <data name="ScaleLog.Content" xml:space="preserve"><value>對數</value></data>
+  <data name="ScaleLinear.Content" xml:space="preserve"><value>線性</value></data>
+  <data name="RefreshBtn.Content" xml:space="preserve"><value>🔄 重新整理</value></data>
+  <data name="HourlyDistribution.Text" xml:space="preserve"><value>今日每小時分佈</value></data>
+
+  <!-- Settings page -->
+  <data name="SettingsTitle.Text" xml:space="preserve"><value>設定</value></data>
+  <data name="SettingsLayout.Text" xml:space="preserve"><value>鍵盤佈局</value></data>
+  <data name="SettingsColorScale.Text" xml:space="preserve"><value>顏色映射</value></data>
+  <data name="SettingsLogScale.Content" xml:space="preserve"><value>對數映射（推薦）</value></data>
+  <data name="SettingsLinearScale.Content" xml:space="preserve"><value>線性映射</value></data>
+  <data name="SettingsLanguage.Text" xml:space="preserve"><value>顯示語言</value></data>
+  <data name="SettingsLanguageNote.Text" xml:space="preserve"><value>切換語言後，重新開啟應用程式即可完整生效。</value></data>
+  <data name="SettingsAutoSave.Text" xml:space="preserve"><value>自動儲存間隔</value></data>
+  <data name="SettingsCloseBehavior.Text" xml:space="preserve"><value>關閉視窗時</value></data>
+  <data name="SettingsCloseBehaviorNote.Text" xml:space="preserve"><value>選擇「最小化到背景繼續記錄」後，關閉視窗不會退出應用程式。</value></data>
+  <data name="SettingsStartup.Text" xml:space="preserve"><value>開機自動啟動</value></data>
+  <data name="SettingsDataManagement.Text" xml:space="preserve"><value>資料管理</value></data>
+  <data name="SettingsExportPng.Content" xml:space="preserve"><value>匯出熱力圖 PNG</value></data>
+  <data name="SettingsExportCsv.Content" xml:space="preserve"><value>匯出統計 CSV</value></data>
+  <data name="SettingsReset.Content" xml:space="preserve"><value>重置所有資料</value></data>
+  <data name="SettingsAbout.Text" xml:space="preserve"><value>關於</value></data>
+  <data name="SettingsPrivacyNote.Text" xml:space="preserve"><value>隱私說明：本應用只記錄按鍵次數，不記錄按鍵順序、時間戳或任何可推斷輸入內容的資訊。所有資料純本地儲存，無網路請求。</value></data>
+</root>
+
